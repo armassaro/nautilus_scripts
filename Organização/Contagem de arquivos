@@ -1,0 +1,21 @@
+#!/bin/bash
+
+files=0
+dirs=0
+errors=0
+
+for file in "$@"
+do
+    # Verifica se o arquivo selecionado é uma pasta, arquivo, arquivo vazio
+    if [[ -d "$file" ]]
+    then 
+        (( dirs++ ))
+    elif [[ -f "$file" ]]
+    then
+        (( files++ ))
+    else 
+        (( errors++ ))
+    fi
+done
+
+notify-send "nautilus_scripts" "Contagem concluída! Pastas: $dirs, Arquivos: $files, Erros: $errors"
