@@ -1,0 +1,13 @@
+# Arquivo para selecionar os scripts e/ou categorias que serão selecionados para o usuário para cópia
+# O array de categorias leva os próprios nomes das pastas das categorias, enquanto "S_" destinado para scripts específicos
+# O array de scripts leva os nomes das variáveis "ID" presentes em cada arquivo de script, para que seja possível do usuário trocar o nome dos scripts
+
+declare -A SCRIPTS
+
+# Dicionário que contém as categorias a serem inclusas na pasta local do usuário
+CATEGORIAS=(
+    "Organização"
+)
+
+# Dicionário que contém os scripts a serem inclusos na pasta local do usuário
+SCRIPTS[S_CONTAGEM_ARQUIVOS]=true

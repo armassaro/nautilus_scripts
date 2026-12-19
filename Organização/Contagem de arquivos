@@ -1,5 +1,7 @@
 #!/bin/bash
 
+export ID="S_CONTAGEM_ARQUIVOS"
+
 files=0
 dirs=0
 errors=0
