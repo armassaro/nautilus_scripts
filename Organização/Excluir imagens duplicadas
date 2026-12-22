@@ -1,0 +1,9 @@
+#!/bin/bash
+
+declare -A hashes
+
+for file in "$@"
+do
+    hash=$(sha256sum "$arquivo" | cut -d' ' -f1)
+    hashes["$hash"]="$hash"
+done

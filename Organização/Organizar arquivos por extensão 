@@ -32,3 +32,5 @@ done
 (( ${#doc_files[@]} > 0 )) && mkdir "$DOC_DEST_FOLDER" && mv "${doc_files[@]}" "$DOC_DEST_FOLDER"
 (( ${#msc_files[@]} > 0 )) && mkdir "$MSC_DEST_FOLDER" && mv "${msc_files[@]}" "$MSC_DEST_FOLDER"
 (( ${#sht_files[@]} > 0 )) && mkdir "$SHT_DEST_FOLDER" && mv "${sht_files[@]}" "$SHT_DEST_FOLDER"
+
+notify-send "nautilus_scripts" "Organização de arquivos por extensão concluída!"
