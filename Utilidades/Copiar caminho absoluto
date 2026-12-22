@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -euo pipefail
+
 absolute_paths=()
 
 for file in "$@"
@@ -9,3 +11,5 @@ do
 done
 
 printf "%s" "${absolute_paths[@]}" | wl-copy
+
+notify-send "nautilus_scripts" "Caminho absoluto copiado com sucesso!"

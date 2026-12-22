@@ -8,6 +8,6 @@ do
     output_hashes+=("$hash"$'\n')
 done
 
-echo "${output_hashes[@]}" | wl-copy
+printf "%s" "${output_hashes[@]}" | wl-copy
 
 notify-send "nautilus_scripts" "Cálculo e cópia de hashes MD5 de arquivos terminado!"
