@@ -45,6 +45,8 @@ case "${1:-}" in
 
         # O Nautilus só lista scripts com permissão de execução
         find "$destino" -type f -exec chmod +x {} +
+
+        echo "-> Tudo certo! Todos os scripts foram copiados com sucesso!"
     ;;
     -iS)
         source settings
@@ -61,6 +63,8 @@ case "${1:-}" in
         done
 
         find "$destino" -type f -exec chmod +x {} +
+
+        echo "-> Tudo certo! Apenas os scripts selecionados em 'settings' foram copiados!"
     ;;
     *)
         echo "$msg"

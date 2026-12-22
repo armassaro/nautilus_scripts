@@ -19,6 +19,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
   - A detecção usa o hash MD5 (`md5sum`) de cada imagem, guardado em um array associativo para checagem rápida de repetições.
   - Extensões consideradas: `jpg jpeg png bmp gif webp tif tiff svg heic heif ico raw cr2 nef`, sem diferenciar maiúsculas de minúsculas.
   - Ao final, exibe uma notificação (`notify-send`) com a quantidade de imagens excluídas.
+- Script de organização: nova categoria **Desconhecidos**, que recebe os arquivos com extensões não reconhecidas.
+- `installer.sh`: mensagens de conclusão ao final das opções `-i` e `-iS`.
 
 ### Alterado
 - `installer.sh`: o tratamento de opções passou de `if/elif` para `case`, com a mensagem de ajuda como caso padrão.
@@ -27,7 +29,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - `README.md`: o recurso **Excluir imagens duplicadas** passou de *Fazendo* para *Feito*.
 - `installer.sh`: as opções `-i` e `-iS` agora criam a pasta de destino se ela não existir, copiam as pastas para dentro dela e aplicam permissão de execução aos scripts copiados.
 
+- `utils.sh`: as mensagens de `check_deps` agora começam com `->`.
+
 ### Corrigido
+- Script de organização: `mkdir` passou a usar `-p`, evitando falha quando a pasta de destino já existe.
+- `utils.sh`: `check_deps` não imprime mais o caminho dos comandos encontrados (`command -v` redirecionado para `/dev/null`).
 - `installer.sh`: o teste de opções usava aritmética `(( ))` com texto, o que causava "variável não associada" com `set -u`. Passou a usar comparação de texto.
 - Script de organização: a categoria de músicas reutilizava as extensões de documentos e nunca recebia arquivos.
 - Script de organização: os arrays guardavam a extensão em vez do nome do arquivo.

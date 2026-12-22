@@ -4,11 +4,13 @@ IMG_DEST_FOLDER="Imagens"
 DOC_DEST_FOLDER="Documentos"
 MSC_DEST_FOLDER="Músicas"
 SHT_DEST_FOLDER="Planilhas"
+UNKNOWN_DEST_FOLDER="Desconhecidos"
 
 img_files=()
 doc_files=()
 msc_files=()
 sht_files=()
+unknown_files=()
 
 # Itera por cada arquivo e verifica a extensão se é uma imagem, documento ou música
 for file in "$@"
@@ -24,13 +26,16 @@ do
             sht_files+=("$file") ;;
         mp3|flac|wav|ogg|oga|opus|m4a|aac|wma|aiff)
             msc_files+=("$file") ;;
+        *)
+            unknown_files+=("$file") ;;
     esac
 done
 
 # Cria as pastas apenas se os vetores estiverem com ao menos um elemento, senão não faz nada
-(( ${#img_files[@]} > 0 )) && mkdir "$IMG_DEST_FOLDER" && mv "${img_files[@]}" "$IMG_DEST_FOLDER"
-(( ${#doc_files[@]} > 0 )) && mkdir "$DOC_DEST_FOLDER" && mv "${doc_files[@]}" "$DOC_DEST_FOLDER"
-(( ${#msc_files[@]} > 0 )) && mkdir "$MSC_DEST_FOLDER" && mv "${msc_files[@]}" "$MSC_DEST_FOLDER"
-(( ${#sht_files[@]} > 0 )) && mkdir "$SHT_DEST_FOLDER" && mv "${sht_files[@]}" "$SHT_DEST_FOLDER"
+(( ${#img_files[@]} > 0 )) && mkdir -p -- "$IMG_DEST_FOLDER" ; mv "${img_files[@]}" "$IMG_DEST_FOLDER"
+(( ${#doc_files[@]} > 0 )) && mkdir -p -- "$DOC_DEST_FOLDER" ; mv "${doc_files[@]}" "$DOC_DEST_FOLDER"
+(( ${#msc_files[@]} > 0 )) && mkdir -p -- "$MSC_DEST_FOLDER" ; mv "${msc_files[@]}" "$MSC_DEST_FOLDER"
+(( ${#sht_files[@]} > 0 )) && mkdir -p -- "$SHT_DEST_FOLDER" ; mv "${sht_files[@]}" "$SHT_DEST_FOLDER"
+(( ${#unknown_files[@]} > 0 )) && mkdir -p -- "$UNKNOWN_DEST_FOLDER" ; mv "${unknown_files[@]}" "$UNKNOWN_DEST_FOLDER"
 
 notify-send "nautilus_scripts" "Organização de arquivos por extensão concluída!"

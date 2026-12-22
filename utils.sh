@@ -13,14 +13,14 @@ check_deps() {
     # Verifica as dependências passadas por argumento
     for cmd in "$@"
     do
-        command -v "$cmd" || deps+=("$cmd")
+        command -v "$cmd" > /dev/null || deps+=("$cmd")
     done
 
     if [[ "${#deps[@]}" == 0 ]]
     then
-        _print "Tudo em dia! Todas as dependências foram identificadas!"
+        _print "-> Tudo em dia! Todas as dependências foram identificadas!"
     else
-        _print "As seguintes dependências não foram encontradas: ${deps[*]}. Para instalá-las, rode:
+        _print "-> As seguintes dependências não foram encontradas: ${deps[*]}. Para instalá-las, rode:
         
         sudo dnf install ${deps[*]}"
     fi
