@@ -30,10 +30,10 @@ Os recursos esperados para o conjunto de scripts são listados abaixo:
 | **(Organização)** Move para uma pasta arquivos específicos usando RegEx | Move para uma nova pasta todos os arquivos com base numa expressão RegEx | A fazer |
 | **(Organização)** Criar atalho symlink | Cria atalhos symlink de um ou mais arquivos para um diretório da escolha do usuário | A fazer |
 | **(Organização)** Excluir imagens duplicadas | Detecta imagens duplicadas a partir de hash e as exclui, produzindo um arquivo de log para indicar quais arquivos foram excluídos e quem eram os originais | Feito |
-| **(Utilidades)** Calcular e copiar hash MD5 | Calcula e copia a hash MD5 de um documento | A fazer |
-| **(Utilidades)** Calcular e copiar hash SHA256 | Calcula e copia a hash SHA256 de um documento | A fazer |
-| **(Utilidades)** Calcular hashes MD5 | Calcula as hashes MD5 de um ou mais documentos e exporta em formato .json | A fazer |
-| **(Utilidades)** Calcular hashes SHA256 | Calcula as hashes SHA256 de um ou mais documentos e exporta em formato .json | A fazer |
+| **(Utilidades)** Calcular e copiar hash MD5 | Calcula e copia a hash MD5 de um arquivo | Feito |
+| **(Utilidades)** Calcular e copiar hash SHA256 | Calcula e copia a hash SHA256 de um arquivo | Feito |
+| **(Utilidades)** Calcular hashes MD5 | Calcula as hashes MD5 de um ou mais documentos e exporta para arquivo .md5 | Feito |
+| **(Utilidades)** Calcular hashes SHA256 | Calcula as hashes SHA256 de um ou mais documentos e exporta para arquivo .sha256 | Feito |
 | **(Utilidades)** Calcular hashes MD5 e SHA256 | Calcula as hashes MD5 e SHA256 de um ou mais documentos e exporta em formato .json | A fazer |
 | **(Utilidades)** Copiar caminho absoluto de um arquivo | Copia para a área de transferência o caminho absoluto até um arquivo | A fazer |
 

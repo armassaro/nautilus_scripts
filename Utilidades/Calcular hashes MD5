@@ -1,0 +1,10 @@
+#!/bin/bash
+
+OUTPUT_FILE_NAME="hashes.md5"
+
+for file in "$@"
+do
+    md5sum "$file" >> "$OUTPUT_FILE_NAME"
+done
+
+notify-send "nautilus_scripts" "Cálculo de hashes MD5 de arquivos terminado! Exportado para $OUTPUT_FILE_NAME"

@@ -1,0 +1,10 @@
+#!/bin/bash
+
+OUTPUT_FILE_NAME="hashes.sha256"
+
+for file in "$@"
+do
+    sha256sum "$file" >> "$OUTPUT_FILE_NAME"
+done
+
+notify-send "nautilus_scripts" "Cálculo de hashes SHA256 de arquivos terminado! Exportado para $OUTPUT_FILE_NAME"
