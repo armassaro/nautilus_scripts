@@ -26,7 +26,7 @@ Os recursos esperados para o conjunto de scripts são listados abaixo:
 | **(PDF)** Extrair imagens de documentos .pdf | Extrai todas as imagens em um ou mais documentos .pdf e coloca numa pasta | A fazer |
 | **(PDF)** Reconhecer texto de documentos .pdf | Utiliza de uma ferramenta de OCR para reconhecer o texto presente nos documentos .pdf e retorna os documentos com texto pesquisável | A fazer |
 | **(Organização)** Contagem de arquivos | Conta os arquivos e pastas selecionados | Feito |
-| **(Organização)** Organizar arquivos por extensão | Examina os arquivos selecionados e os separa por pastas conforme a extensão dos mesmos | Fazendo |
+| **(Organização)** Organizar arquivos por extensão | Examina os arquivos selecionados e os separa por pastas conforme a extensão dos mesmos | Feito |
 | **(Organização)** Move para uma pasta arquivos específicos usando RegEx | Move para uma nova pasta todos os arquivos com base numa expressão RegEx | A fazer |
 | **(Organização)** Criar atalho symlink | Cria atalhos symlink de um ou mais arquivos para um diretório da escolha do usuário | A fazer |
 | **(Organização)** Excluir imagens duplicadas | Detecta imagens duplicadas a partir de hash e as exclui, produzindo um arquivo de log para indicar quais arquivos foram excluídos e quem eram os originais | A fazer |
