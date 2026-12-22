@@ -35,7 +35,7 @@ Os recursos esperados para o conjunto de scripts são listados abaixo:
 | **(Utilidades)** Calcular hashes MD5 | Calcula as hashes MD5 de um ou mais documentos e exporta para arquivo .md5 | Feito |
 | **(Utilidades)** Calcular hashes SHA256 | Calcula as hashes SHA256 de um ou mais documentos e exporta para arquivo .sha256 | Feito |
 | **(Utilidades)** Calcular hashes MD5 e SHA256 | Calcula as hashes MD5 e SHA256 de um ou mais documentos e exporta em formato .json | A fazer |
-| **(Utilidades)** Copiar caminho absoluto de um arquivo | Copia para a área de transferência o caminho absoluto até um arquivo | A fazer |
+| **(Utilidades)** Copiar caminho absoluto de um arquivo | Copia para a área de transferência o caminho absoluto até um arquivo | Feito |
 
 ## Possíveis melhorias na infraestrutura do projeto
 Ainda, pretendo realizar as seguintes melhorias na infraestrutura do projeto: 

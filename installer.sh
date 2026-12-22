@@ -1,17 +1,17 @@
 #!/bin/bash
+# O seguinte script é reservado para a cópia das pastas do repositório para a pasta reservada para scripts do Nautilus
 
 set -euo pipefail
 
-msg="
-################
-nautilus_scripts
-################
+source utils.sh
 
-O nautilus_scripts é um repositório no Github que reserva um conjunto de vários scripts simples porém bastante úteis programados em linguagem Bash  destinados as mais variadas funções, como conversão local de documentos, renomeação em massa, funções de organização e outras funções, aproveitando a facilidade e rapidez que uma linguagem com baixa abstração e própria para scripting pode oferecer.
+msg="O nautilus_scripts é um repositório no Github que reserva um conjunto de vários scripts simples porém bastante úteis programados em linguagem Bash  destinados as mais variadas funções, como conversão local de documentos, renomeação em massa, funções de organização e outras funções, aproveitando a facilidade e rapidez que uma linguagem com baixa abstração e própria para scripting pode oferecer.
 
 Repositório mantido por: armassaro
 
-Link para o repositório: [AINDA VOU COLOCAR]
+Link para o repositório: https://github.com/armassaro/nautilus_scripts
+
+${BOLD}Atenção! Wayland necessário para as funções de cópia para área de transferência.${RESET}
 
 Para rodar o script de cópia de arquivos, copie e cole o seguinte:
 ./installer.sh -i
@@ -24,31 +24,22 @@ Uso:
     -e      exclui os arquivos do nautilus_scripts na pasta local do usuário
 "
 
-# make_files_dict() { 
-#     for _ in *
-#     do
-#         if [[ -d "$_" ]]
-#         then
-            
-#         fi
-#     done
-# }
-
-# O seguinte script é reservado para a cópia das pastas do repositório para a pasta reservada para scripts do Nautilus
 
 # Se não for passado nenhum argumento ao script de instalação, mostra mensagem de ajuda
 if (( "$#" == 0 ))
 then
-    echo "$msg"
+    _print "$msg"
+    exit 0
 fi
-
 case "${1:-}" in 
     -i)
+        check_deps wl-copy
         destino="$HOME/.local/share/nautilus/scripts"
         mkdir -p "$destino"
 
         for dir in */
         do
+            chmod +x *
             cp -r "$dir" "$destino/"
         done
 

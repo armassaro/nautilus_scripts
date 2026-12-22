@@ -2,6 +2,15 @@
 
 set -euo pipefail
 
+# Tratamento de erros desconhecidos que podem ocorrer durante a execução
+throw_error() { 
+    notify-send -u critical "nautilus_scripts" "Um erro desconhecido ocorreu!"
+    exit 1
+}
+
+# Configurando a função "throw_error" para tratar os erros
+trap 'throw_error' ERR
+
 absolute_paths=()
 
 for file in "$@"
