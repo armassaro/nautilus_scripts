@@ -2,8 +2,27 @@
 
 declare -A hashes
 
+# Contador de arquivos excluídos
+deleted_files_counter=0
+
 for file in "$@"
 do
-    hash=$(sha256sum "$arquivo" | cut -d' ' -f1)
-    hashes["$hash"]="$hash"
+    # Itera por cada arquivo e verifica a extensão antes de extrair o hash de cada imagem
+    file_ext="${file##*.}"
+    file_ext="${file_ext,,}"
+    case "$file_ext" in 
+        jpg|jpeg|png|bmp|gif|webp|tif|tiff|svg|heic|heif|ico|raw|cr2|nef) 
+            hash=$(md5sum "$file" | cut -d' ' -f1)
+            if [[ -v hashes["$hash"] ]]
+            then
+                rm "$file"
+                (( deleted_files_counter++ ))
+            else
+                hashes["$hash"]=1
+            fi
+        ;;
+        *) ;;
+    esac 
 done
+
+notify-send "nautilus_scripts" "Exclusão de imagens concluída! Imagens excluídas: $deleted_files_counter"

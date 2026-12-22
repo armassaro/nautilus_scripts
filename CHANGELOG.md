@@ -15,17 +15,24 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - A comparação de extensões não diferencia maiúsculas de minúsculas (ex.: `FOTO.JPG`).
 - Pastas de destino só são criadas e usadas quando há ao menos um arquivo da categoria.
 - Arquivo `CHANGELOG.md`.
+- Script **Excluir imagens duplicadas** (`Organização/`), que detecta imagens duplicadas entre os arquivos selecionados e exclui as repetidas:
+  - A detecção usa o hash MD5 (`md5sum`) de cada imagem, guardado em um array associativo para checagem rápida de repetições.
+  - Extensões consideradas: `jpg jpeg png bmp gif webp tif tiff svg heic heif ico raw cr2 nef`, sem diferenciar maiúsculas de minúsculas.
+  - Ao final, exibe uma notificação (`notify-send`) com a quantidade de imagens excluídas.
 
 ### Alterado
 - `installer.sh`: o tratamento de opções passou de `if/elif` para `case`, com a mensagem de ajuda como caso padrão.
 - `installer.sh`: a mensagem de ajuda foi movida para a variável `msg`, definida antes da verificação de argumentos.
 - `README.md`: a tabela de recursos agora marca **Contagem de arquivos** como *Feito* e **Organizar arquivos por extensão** como *Fazendo*.
+- `README.md`: o recurso **Excluir imagens duplicadas** passou de *Fazendo* para *Feito*.
+- `installer.sh`: as opções `-i` e `-iS` agora criam a pasta de destino se ela não existir, copiam as pastas para dentro dela e aplicam permissão de execução aos scripts copiados.
 
 ### Corrigido
 - `installer.sh`: o teste de opções usava aritmética `(( ))` com texto, o que causava "variável não associada" com `set -u`. Passou a usar comparação de texto.
 - Script de organização: a categoria de músicas reutilizava as extensões de documentos e nunca recebia arquivos.
 - Script de organização: os arrays guardavam a extensão em vez do nome do arquivo.
 - Script de organização: o teste de quantidade usava `${!array[@]}` (índices) em vez de `${#array[@]}`, o que impedia a movimentação.
+- `installer.sh`: o padrão `[[ -d ]] && cp` podia encerrar o script com erro sob `set -e`, e a cópia podia falhar quando a pasta de destino não existia, deixando os arquivos sem serem copiados.
 
 ## [0.2.0] - 2026-12-19
 

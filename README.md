@@ -29,7 +29,7 @@ Os recursos esperados para o conjunto de scripts são listados abaixo:
 | **(Organização)** Organizar arquivos por extensão | Examina os arquivos selecionados e os separa por pastas conforme a extensão dos mesmos | Feito |
 | **(Organização)** Move para uma pasta arquivos específicos usando RegEx | Move para uma nova pasta todos os arquivos com base numa expressão RegEx | A fazer |
 | **(Organização)** Criar atalho symlink | Cria atalhos symlink de um ou mais arquivos para um diretório da escolha do usuário | A fazer |
-| **(Organização)** Excluir imagens duplicadas | Detecta imagens duplicadas a partir de hash e as exclui, produzindo um arquivo de log para indicar quais arquivos foram excluídos e quem eram os originais | Fazendo |
+| **(Organização)** Excluir imagens duplicadas | Detecta imagens duplicadas a partir de hash e as exclui, produzindo um arquivo de log para indicar quais arquivos foram excluídos e quem eram os originais | Feito |
 | **(Utilidades)** Calcular e copiar hash MD5 | Calcula e copia a hash MD5 de um documento | A fazer |
 | **(Utilidades)** Calcular e copiar hash SHA256 | Calcula e copia a hash SHA256 de um documento | A fazer |
 | **(Utilidades)** Calcular hashes MD5 | Calcula as hashes MD5 de um ou mais documentos e exporta em formato .json | A fazer |

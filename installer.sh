@@ -44,21 +44,32 @@ fi
 
 case "${1:-}" in 
     -i)
-        for dir in *
+        destino="$HOME/.local/share/nautilus/scripts"
+        mkdir -p "$destino"
+
+        for dir in */
         do
-            [[ -d "$dir" ]] && cp -r "$dir" "$HOME/.local/share/nautilus/scripts"
+            cp -r "$dir" "$destino/"
         done
+
+        # O Nautilus só lista scripts com permissão de execução
+        find "$destino" -type f -exec chmod +x {} +
     ;;
     -iS)
         source settings
+
+        destino="$HOME/.local/share/nautilus/scripts"
+        mkdir -p "$destino"
 
         for dir in "${CATEGORIAS[@]}"
         do
             if [[ -d "$dir" ]]
             then
-                cp -r "$dir" "$HOME/.local/share/nautilus/scripts"
+                cp -r "$dir" "$destino/"
             fi
         done
+
+        find "$destino" -type f -exec chmod +x {} +
     ;;
     *)
         echo "$msg"
