@@ -1,0 +1,22 @@
+#!/bin/bash
+
+pdf_counter=0
+err_counter=0
+
+for file in "$@"
+do
+    file_ext="${file##*.}"
+    file_ext="${file_ext,,}"
+
+    if [[ "$file_ext" == "pdf" ]]
+    then
+        if ocrmypdf --tagged-pdf-mode ignore -l "por" "$file" "ocr_${file}"
+        then
+            (( pdf_counter++ ))
+        else 
+            (( err_counter++ ))
+        fi
+    fi
+done
+
+notify-send "nautilus_scripts" "Reconhecimento de texto concluído! PDFs reconhecidos: $pdf_counter, Arquivos não executados: $err_counter"

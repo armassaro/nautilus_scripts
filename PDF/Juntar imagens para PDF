@@ -1,0 +1,18 @@
+#!/bin/bash
+
+img_files=()
+
+for file in "$@"
+do
+    file_ext="${file##*.}"
+    file_ext="${file_ext,,}"
+    case "$file_ext" in 
+        jpg|jpeg|png|bmp|gif|webp|tif|tiff|svg|heic|heif|ico|raw|cr2|nef)
+            img_files+=("$file")
+        ;;
+    esac
+done
+
+img2pdf --output "output.pdf" "${img_files[@]}"
+
+notify-send "nautilus_scripts" "Exportação de imagens para .pdf concluída! Imagens coletadas: ${#img_files[@]}"
