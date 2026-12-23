@@ -1,0 +1,27 @@
+#!/bin/bash
+
+OUTPUT_FILE_NAME_BASE="output"
+OUTPUT_FILE_NAME="${OUTPUT_FILE_NAME_BASE}.pdf"
+counter=0
+pdf_files=()
+
+for file in "$@"
+do
+    file_ext="${file##*.}"
+    file_ext="${file_ext,,}"
+    case "$file_ext" in 
+        pdf)
+            pdf_files+=("$file")
+        ;;
+    esac
+done
+
+while [[ -e "$OUTPUT_FILE_NAME" ]]
+do
+    (( counter++ ))
+    OUTPUT_FILE_NAME="$OUTPUT_FILE_NAME_BASE ($counter).pdf"
+done
+
+pdfunite "${pdf_files[@]}" "$OUTPUT_FILE_NAME"
+
+notify-send "nautilus_scripts" "Exportação de documentos em .pdf concluída!"

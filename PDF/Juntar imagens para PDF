@@ -1,5 +1,8 @@
 #!/bin/bash
 
+OUTPUT_FILE_NAME_BASE="output"
+OUTPUT_FILE_NAME="${OUTPUT_FILE_NAME_BASE}.pdf"
+counter=0
 img_files=()
 
 for file in "$@"
@@ -13,6 +16,12 @@ do
     esac
 done
 
-img2pdf --output "output.pdf" "${img_files[@]}"
+while [[ -e "$OUTPUT_FILE_NAME" ]]
+do
+    ((counter++))
+    OUTPUT_FILE_NAME="$OUTPUT_FILE_NAME_BASE ($counter).pdf"
+done
+
+img2pdf --output "$OUTPUT_FILE_NAME" "${img_files[@]}"
 
 notify-send "nautilus_scripts" "Exportação de imagens para .pdf concluída! Imagens coletadas: ${#img_files[@]}"

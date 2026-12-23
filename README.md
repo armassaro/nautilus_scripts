@@ -22,9 +22,9 @@ Os recursos esperados para o conjunto de scripts são listados abaixo:
 | **(Imagens)** Juntar imagens para .pdf | Compila uma ou mais imagens selecionadas para um único documento .pdf resultante | A fazer |
 | **(Imagens)** Reconhecer texto | Utiliza de OCR para fazer o reconhecimento textual de uma ou mais imagens e envia para um arquivo .txt | A fazer |
 | **(Imagens)** Reconhecer texto e compilar para .pdf | Utiliza de OCR para fazer o reconhecimento textual de uma ou mais imagens e envia para um arquivo .pdf contendo todas as imagens selecionadas | A fazer |
-| **(PDF)** Juntar vários .pdf para um só | Compila um ou mais documentos .pdf para um único documento .pdf resultante | A fazer |
+| **(PDF)** Juntar vários .pdf para um só | Compila um ou mais documentos .pdf para um único documento .pdf resultante | Fazendo |
 | **(PDF)** Extrair imagens de documentos .pdf | Extrai todas as imagens em um ou mais documentos .pdf e coloca numa pasta | A fazer |
-| **(PDF)** Reconhecer texto de documentos .pdf | Utiliza de uma ferramenta de OCR para reconhecer o texto presente nos documentos .pdf e retorna os documentos com texto pesquisável | A fazer |
+| **(PDF)** Reconhecer texto de documentos .pdf | Utiliza de uma ferramenta de OCR para reconhecer o texto presente nos documentos .pdf e retorna os documentos com texto pesquisável | Feito |
 | **(Organização)** Contagem de arquivos | Conta os arquivos e pastas selecionados | Feito |
 | **(Organização)** Organizar arquivos por extensão | Examina os arquivos selecionados e os separa por pastas conforme a extensão dos mesmos | Feito |
 | **(Organização)** Move para uma pasta arquivos específicos usando RegEx | Move para uma nova pasta todos os arquivos com base numa expressão RegEx | A fazer |
