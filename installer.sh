@@ -24,7 +24,6 @@ Uso:
     -e      exclui os arquivos do nautilus_scripts na pasta local do usuário
 "
 
-
 # Se não for passado nenhum argumento ao script de instalação, mostra mensagem de ajuda
 if (( "$#" == 0 ))
 then
@@ -33,7 +32,7 @@ then
 fi
 case "${1:-}" in 
     -i)
-        check_deps wl-copy
+        check_deps
         destino="$HOME/.local/share/nautilus/scripts"
         mkdir -p "$destino"
 

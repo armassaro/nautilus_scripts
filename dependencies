@@ -1,0 +1,14 @@
+# comando|dnf|apt|pacman|zypper
+
+# Todas as categorias
+notify-send|libnotify|libnotify-bin|libnotify|libnotify-tools
+
+# Utilidades
+wl-copy|wl-clipboard|wl-clipboard|wl-clipboard|wl-clipboard
+
+# PDF
+img2pdf|python3-img2pdf|img2pdf|img2pdf|img2pdf
+ocrmypdf|ocrmypdf|ocrmypdf|ocrmypdf|ocrmypdf
+pdfunite|poppler-utils|poppler-utils|poppler|poppler-tools
+# Dados de idioma do OCR (não é um comando: verifique com "tesseract --list-langs")
+tesseract-por|tesseract-langpack-por|tesseract-ocr-por|tesseract-data-por|tesseract-ocr-traineddata-portuguese
